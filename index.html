@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Artisan Canvas — Museum-Grade Masterwork Reproductions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<style>
+/* ── DESIGN TOKENS ── */
+:root{
+  --carbon:#1A1A1A;
+  --accent:#666666;
+  --accent-dark:#444444;
+  --matte:#F5F5F5;
+  --section-grey:#F8F8F8;
+  --white:#FFFFFF;
+  --border-grey:#E5E5E5;
+  --structural:#EEEEEE;
+  --divider:#DDDDDD;
+  --card-border:#E0E0E0;
+  --input-border:#D1D1D1;
+  --secondary:#555555;
+  --label:#777777;
+  --muted:#888888;
+  --footer-links:#CCCCCC;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,sans-serif;
+}
+*{-webkit-font-smoothing:antialiased}
+body{margin:0;padding:0;font-family:var(--sans);background:#fff;color:var(--carbon)}
+
+/* ── PRESERVED MOUSEOVER EFFECTS (from original CSS) ── */
+img.mouseover_effect_images{filter:none;transition:filter .3s ease-out,transform 1s ease-out}
+img.mouseover_effect_images:hover,a:hover img.mouseover_effect_images{filter:grayscale(100%);transform:scale(1.02)}
+a.mouseover_effect_texts{transition:color .25s ease,opacity .25s ease}
+a.mouseover_effect_texts:hover{opacity:.8}
+a.link-accent{color:var(--accent);text-decoration:none;transition:color .2s}
+a.link-accent:hover{color:var(--accent-dark);opacity:1}
+.adc-arrow-btn:active{background:var(--matte)}
+.slider-dot{width:6px;height:6px;border-radius:50%;background:var(--divider);flex-shrink:0}
+.slider-dot.active{background:var(--accent)}
+.rank-badge{position:absolute;top:12px;right:12px;font-family:var(--serif);font-size:18px;font-weight:300;color:var(--accent);line-height:1}
+.fact-block{border-left:2px solid var(--accent);padding-left:10px;margin-bottom:10px;font-size:13px;font-weight:300;color:var(--secondary);line-height:1.6}
+
+/* ── ANNOUNCEMENT BAR ── */
+.adc-announce{background:var(--carbon);color:#DDDDDD;text-align:center;padding:10px 20px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.adc-announce a{color:var(--accent);text-decoration:underline;margin-left:5px}
+
+/* ── STICKY HEADER ── */
+.adc-header{background:#fff;border-bottom:1px solid var(--structural);position:sticky;top:0;z-index:1000;padding:20px 0}
+.adc-logo a{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:.03em;text-transform:uppercase;color:var(--carbon);text-decoration:none}
+.adc-logo a span{font-weight:300;font-style:italic;text-transform:lowercase;color:var(--accent)}
+.adc-search{flex-grow:1;max-width:600px}
+.adc-search form{display:flex;align-items:center;background:var(--matte);border:1px solid var(--input-border);border-radius:4px;padding:2px 4px 2px 16px}
+.adc-search input{background:transparent;border:none;width:100%;height:40px;font-size:14px;font-family:var(--sans);color:var(--carbon);outline:none;font-weight:300}
+.adc-search button{background:transparent;border:none;width:40px;height:40px;display:flex;justify-content:center;align-items:center;cursor:pointer}
+.adc-nav-links a{font-size:13px;letter-spacing:.04em;text-decoration:none}
+.adc-nav-links a.primary{font-weight:500;color:var(--carbon)}
+.adc-nav-links a.secondary{font-weight:400;color:var(--secondary)}
+.cart-badge{font-size:11px;font-weight:600;background:var(--accent);color:#fff;padding:2px 6px;border-radius:10px}
+
+/* ── SUBNAV ── */
+.adc-subnav{border-top:1px solid var(--structural);padding-top:14px;margin-top:14px}
+.adc-subnav a{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;text-decoration:none}
+.adc-subnav a.active{color:var(--carbon)}
+.adc-subnav a.inactive{color:var(--accent)}
+
+/* ── HERO ── */
+.adc-hero{background:var(--section-grey);border-bottom:1px solid var(--border-grey);overflow:hidden}
+.hero-copy{padding:80px 60px 80px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero-kicker{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:16px;display:block}
+.hero-h1{font-family:var(--serif);font-weight:300;font-size:48px;line-height:1.15;margin:0 0 24px;color:var(--carbon)}
+.hero-h1 em{font-style:italic;font-weight:400}
+.hero-desc{font-size:15px;color:var(--secondary);margin:0 0 36px;line-height:1.6;font-weight:300;max-width:480px}
+.hero-img-panel{background:var(--matte);display:flex;align-items:center;justify-content:center;padding:40px;min-height:480px}
+.hero-frame{width:100%;max-height:480px;display:flex;justify-content:center;align-items:center}
+.hero-frame img{max-width:100%;max-height:400px;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.hero-frame-border{border:1px solid #CCCCCC;padding:12px;background:var(--matte)}
+
+/* ── BUTTONS ── */
+.btn-adc-primary{background:var(--carbon);color:#fff;text-decoration:none;padding:16px 32px;font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;border:none;display:inline-block;transition:opacity .2s}
+.btn-adc-primary:hover{opacity:.85;color:#fff}
+.btn-adc-outline{background:transparent;color:var(--carbon);border:1px solid var(--carbon);text-decoration:none;padding:16px 32px;font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;display:inline-block;transition:all .2s}
+.btn-adc-outline:hover{background:var(--carbon);color:#fff}
+.btn-adc-card{width:100%;background:transparent;border:1px solid var(--carbon);padding:10px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border-radius:2px;transition:all .2s;font-family:var(--sans)}
+.btn-adc-card:hover{background:var(--carbon);color:#fff}
+
+/* ── SECTION HEADERS ── */
+.sec-kicker{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:12px}
+.sec-h2{font-family:var(--serif);font-size:32px;font-weight:400;color:var(--carbon);margin:0 0 14px;line-height:1.2}
+
+/* ── ARTWORK VESSEL (PRODUCT CARD) ── */
+.artwork-vessel{display:flex;flex-direction:column}
+.artwork-img-wrap{height:240px;background:var(--matte);border:1px solid var(--card-border);padding:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.artwork-img-wrap img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 10px 25px rgba(0,0,0,.06)}
+.artwork-badge{position:absolute;top:12px;left:12px;background:#fff;font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--divider)}
+.artwork-title{font-family:var(--serif);font-size:19px;font-weight:500;margin:16px 0 4px;color:var(--carbon);line-height:1.3}
+.artwork-artist{font-size:12px;color:var(--secondary);font-weight:400;margin-bottom:2px}
+.artwork-dims{font-size:11px;font-family:monospace;color:var(--muted);margin-bottom:12px}
+.artwork-footer{margin-top:auto;border-top:1px dashed var(--divider);padding-top:12px}
+.artwork-price{font-size:14px;font-weight:600;color:var(--carbon)}
+.artwork-technique{font-size:11px;color:var(--accent);font-weight:500}
+
+/* ── CATEGORY CARDS ── */
+.category-card{padding:24px;text-align:center;background:var(--section-grey);border:1px solid var(--border-grey);border-radius:2px;transition:all .2s;cursor:pointer}
+.category-card:hover{border-color:var(--accent)}
+.category-name{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--carbon);margin-bottom:4px}
+.category-sub{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--label)}
+
+/* ── PROCESS SECTION ── */
+.adc-process{background:var(--section-grey);border-top:1px solid var(--structural);border-bottom:1px solid var(--structural);padding:80px 0}
+.process-card{background:#fff;border:1px solid var(--border-grey);border-radius:2px;padding:32px}
+.process-num{font-family:var(--serif);font-size:40px;font-weight:300;color:var(--accent);margin-bottom:14px;line-height:1}
+.process-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.process-body{font-size:13px;font-weight:300;color:var(--accent);line-height:1.6;margin:0}
+
+/* ── SLIDER ── */
+.adc-slider-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;-ms-overflow-style:none}
+.adc-slider-track::-webkit-scrollbar{display:none}
+.adc-slider-slide{flex:0 0 calc(25% - 15px);scroll-snap-align:start;min-width:0}
+.adc-slide-img{height:200px;background:var(--matte);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;position:relative}
+.adc-arrow-btn{width:40px;height:40px;background:#fff;border:1px solid var(--card-border);border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s}
+.adc-arrow-btn:hover{border-color:var(--accent)}
+.adc-slider-artist{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-top:10px;margin-bottom:2px}
+.adc-slider-caption{font-size:12px;font-weight:400;color:var(--secondary);line-height:1.4}
+
+/* ── FOOTER ── */
+.adc-footer{background:var(--carbon);padding:80px 0 40px}
+.footer-col-heading{font-family:var(--serif);font-size:18px;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:20px}
+.footer-col-links{list-style:none;padding:0;margin:0}
+.footer-col-links li{margin-bottom:0}
+.footer-col-links a{font-size:13px;font-weight:300;color:var(--footer-links);text-decoration:none;line-height:2.4;display:block}
+.footer-col-links a:hover{color:#fff}
+.footer-divider{border-color:#333}
+.footer-legal{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:992px){
+  .hero-copy{padding:48px 32px}
+  .hero-h1{font-size:36px}
+  .adc-search{display:none!important}
+  .adc-subnav nav{flex-wrap:wrap;gap:16px!important;justify-content:flex-start!important}
+}
+@media(max-width:768px){
+  .hero-img-panel{min-height:300px;padding:24px}
+  .hero-frame img{max-height:260px}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="adc-announce">
+  International Insured Art Transit Included &bull;
+  <a href="#">View Conservation Standards</a>
+</div>
+
+<!-- STICKY HEADER -->
+<header class="adc-header">
+  <div class="container-fluid" style="max-width:1440px;padding:0 40px">
+    <div class="d-flex align-items-center gap-4 flex-wrap">
+
+      <!-- LOGO -->
+      <div class="adc-logo me-2">
+        <a href="#">Artisan<span>canvas</span></a>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="adc-search flex-grow-1 d-none d-lg-block">
+        <form action="#" method="get">
+          <input type="text" placeholder="Search by Artist, Movement, Museum or Keyword..."/>
+          <button type="submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- NAV LINKS -->
+      <div class="adc-nav-links d-flex align-items-center gap-4 ms-auto">
+        <a href="#" class="primary mouseover_effect_texts">Atelier Database</a>
+        <a href="#" class="secondary mouseover_effect_texts d-none d-md-inline">Curated Portfolios</a>
+        <a href="#" style="color:var(--carbon);text-decoration:none;position:relative;display:flex;align-items:center;gap:4px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">2</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- SUBNAV -->
+    <div class="adc-subnav">
+      <nav class="d-flex justify-content-center gap-4 gap-lg-5">
+        <a href="#" class="active mouseover_effect_texts">High Renaissance</a>
+        <a href="#" class="inactive mouseover_effect_texts">Dutch Golden Age</a>
+        <a href="#" class="inactive mouseover_effect_texts">Baroque Masterworks</a>
+        <a href="#" class="inactive mouseover_effect_texts d-none d-md-inline">French Impressionism</a>
+        <a href="#" class="inactive mouseover_effect_texts d-none d-lg-inline">Post-Impressionist Eras</a>
+        <a href="#" class="inactive mouseover_effect_texts d-none d-lg-inline">Modernism &amp; Abstract</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="adc-hero">
+  <div style="max-width:1440px;margin:0 auto">
+    <div class="row g-0" style="min-height:560px">
+      <div class="col-12 col-lg-5">
+        <div class="hero-copy h-100">
+          <span class="hero-kicker">Featured Collection Blueprint</span>
+          <h1 class="hero-h1">The Light of <br><em>Johannes Vermeer</em></h1>
+          <p class="hero-desc">Explore true-dimension physical editions capturing the precision glazing and pigment textures of the Delft Master. Hand-stretches executed exclusively on historical Belgian flax linen.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#" class="btn-adc-primary">Acquire Vermeer Replica</a>
+            <a href="#" class="btn-adc-outline">Examine Portfolio Specs</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-7">
+        <div class="hero-img-panel h-100">
+          <div class="hero-frame">
+            <div class="hero-frame-border">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg"
+                   class="mouseover_effect_images"
+                   style="max-width:360px;max-height:400px;width:auto;height:auto;object-fit:contain;display:block"
+                   alt="Girl with a Pearl Earring — Vermeer"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERMANENT CATALOG: ARTWORK GRID -->
+<main style="padding:80px 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 40px">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+      <div>
+        <span class="sec-kicker">Permanent Catalog</span>
+        <h2 class="sec-h2">Works Available for Acquisition</h2>
+      </div>
+      <a href="#" class="link-accent" style="font-size:13px;font-weight:500">Browse Full Collection →</a>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ARTWORK 1 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="artwork-vessel">
+          <div class="artwork-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/402px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+                 class="mouseover_effect_images" alt="Mona Lisa"/>
+            <span class="artwork-badge">High Renaissance</span>
+          </div>
+          <h4 class="artwork-title">Mona Lisa, 1503–1519</h4>
+          <span class="artwork-artist">Leonardo da Vinci</span>
+          <span class="artwork-dims">Original size: 77 cm × 53 cm</span>
+          <div class="artwork-footer">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="artwork-price">€680.00</span>
+              <span class="artwork-technique">Hand-Painted Impasto</span>
+            </div>
+            <button class="btn-adc-card">Configure Reproduction</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTWORK 2 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="artwork-vessel">
+          <div class="artwork-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Goya_Saturno_devorando_a_su_hijo.jpg/400px-Goya_Saturno_devorando_a_su_hijo.jpg"
+                 class="mouseover_effect_images" alt="Saturn Devouring His Son"/>
+            <span class="artwork-badge">Romanticism</span>
+          </div>
+          <h4 class="artwork-title">Saturn Devouring, 1819–1823</h4>
+          <span class="artwork-artist">Francisco Goya</span>
+          <span class="artwork-dims">Original size: 143 cm × 81 cm</span>
+          <div class="artwork-footer">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="artwork-price">€820.00</span>
+              <span class="artwork-technique">Chiaroscuro Underlay</span>
+            </div>
+            <button class="btn-adc-card">Configure Reproduction</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTWORK 3 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="artwork-vessel">
+          <div class="artwork-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camille_Pissarro_-_Boulevard_Montmartre%2C_Mardi_Gras.jpg/800px-Camille_Pissarro_-_Boulevard_Montmartre%2C_Mardi_Gras.jpg"
+                 class="mouseover_effect_images" alt="Boulevard Montmartre"/>
+            <span class="artwork-badge">French Impressionism</span>
+          </div>
+          <h4 class="artwork-title">Boulevard Montmartre, 1897</h4>
+          <span class="artwork-artist">Camille Pissarro</span>
+          <span class="artwork-dims">Original size: 65 cm × 81 cm</span>
+          <div class="artwork-footer">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="artwork-price">€380.00</span>
+              <span class="artwork-technique">Pure Pigment Giclée</span>
+            </div>
+            <button class="btn-adc-card">Configure Reproduction</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTWORK 4 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="artwork-vessel">
+          <div class="artwork-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+                 class="mouseover_effect_images" alt="The Starry Night"/>
+            <span class="artwork-badge">Post-Impressionism</span>
+          </div>
+          <h4 class="artwork-title">The Starry Night, 1889</h4>
+          <span class="artwork-artist">Vincent van Gogh</span>
+          <span class="artwork-dims">Original size: 74 cm × 92 cm</span>
+          <div class="artwork-footer">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="artwork-price">€490.00</span>
+              <span class="artwork-technique">Impasto Texture Layer</span>
+            </div>
+            <button class="btn-adc-card">Configure Reproduction</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- MUSEUM CATEGORY CARDS -->
+<section style="padding:0 0 80px">
+  <div style="max-width:1440px;margin:0 auto;padding:0 40px">
+    <div class="text-center mb-4">
+      <span class="sec-kicker d-block text-center">Museum Directory</span>
+      <h2 class="sec-h2">Browse by Institution</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg">
+        <div class="category-card" onmouseover="this.style.borderColor='#666666'" onmouseout="this.style.borderColor='#E5E5E5'">
+          <div class="category-name">The Louvre</div>
+          <div class="category-sub">Paris, France</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="category-card" onmouseover="this.style.borderColor='#666666'" onmouseout="this.style.borderColor='#E5E5E5'">
+          <div class="category-name">Rijksmuseum</div>
+          <div class="category-sub">Amsterdam, NL</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="category-card" onmouseover="this.style.borderColor='#666666'" onmouseout="this.style.borderColor='#E5E5E5'">
+          <div class="category-name">The Met</div>
+          <div class="category-sub">New York, USA</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="category-card" onmouseover="this.style.borderColor='#666666'" onmouseout="this.style.borderColor='#E5E5E5'">
+          <div class="category-name">Uffizi Gallery</div>
+          <div class="category-sub">Florence, Italy</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="category-card" onmouseover="this.style.borderColor='#666666'" onmouseout="this.style.borderColor='#E5E5E5'">
+          <div class="category-name">Tate Britain</div>
+          <div class="category-sub">London, UK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="adc-process">
+  <div style="max-width:1440px;margin:0 auto;padding:0 40px">
+    <div class="text-center mb-5">
+      <h2 style="font-family:var(--serif);font-size:36px;font-weight:400;color:var(--carbon);margin:0 0 14px">Fidelity Without Compromise</h2>
+      <p style="font-size:14px;font-weight:300;color:var(--accent);line-height:1.6;max-width:540px;margin:0 auto">Every reproduction passes through a verified three-stage authentication process before leaving our atelier.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <div class="process-card">
+          <div class="process-num">01</div>
+          <div class="process-title">Spectral Analysis</div>
+          <p class="process-body">Every source painting is analysed using multispectral imaging to capture pigment layers invisible to the naked eye — producing a reference map of absolute colour fidelity.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="process-card">
+          <div class="process-num">02</div>
+          <div class="process-title">Material Matching</div>
+          <p class="process-body">Reproduction substrates — linen, panel, or archival paper — are sourced to match the original's documented support material. No synthetic substitutions.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="process-card">
+          <div class="process-num">03</div>
+          <div class="process-title">Dimensional Verification</div>
+          <p class="process-body">Every edition is measured against museum documentation to confirm exact centimetre-precise dimensions. Cropping is never permitted — full spatial geometry is preserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDER: MOST POPULAR -->
+<section style="background:#fff;border-top:1px solid var(--structural);padding:60px 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 40px">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-lg-3">
+        <span class="sec-kicker">Most Collected</span>
+        <h2 class="sec-h2">Most Popular Works</h2>
+        <p style="font-size:14px;font-weight:300;color:var(--accent);line-height:1.6;margin:0 0 20px">A rotating selection of the works our collectors acquire most — refreshed daily from across all movements and eras.</p>
+        <a href="#" class="link-accent" style="font-size:13px;font-weight:500">Browse Full Collection →</a>
+      </div>
+      <div class="col-12 col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--label)">Popular Artworks</span>
+          <div class="d-flex gap-2">
+            <button class="adc-arrow-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="adc-arrow-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="adc-slider-track">
+          <div class="adc-slider-slide">
+            <a href="#" style="text-decoration:none;display:block">
+              <div class="adc-slide-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/402px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg" class="mouseover_effect_images" style="max-width:100%;max-height:176px;object-fit:contain" alt="Mona Lisa"/>
+                <span style="position:absolute;top:8px;left:8px;background:#fff;border:1px solid var(--divider);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px">Renaissance</span>
+                <span class="rank-badge">1</span>
+              </div>
+              <div class="adc-slider-artist">Leonardo da Vinci</div>
+              <div class="adc-slider-caption">Mona Lisa, 1503–1519</div>
+            </a>
+          </div>
+          <div class="adc-slider-slide">
+            <a href="#" style="text-decoration:none;display:block">
+              <div class="adc-slide-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" class="mouseover_effect_images" style="max-width:100%;max-height:176px;object-fit:contain" alt="Starry Night"/>
+                <span style="position:absolute;top:8px;left:8px;background:#fff;border:1px solid var(--divider);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px">Post-Imp.</span>
+                <span class="rank-badge">2</span>
+              </div>
+              <div class="adc-slider-artist">Vincent van Gogh</div>
+              <div class="adc-slider-caption">The Starry Night, 1889</div>
+            </a>
+          </div>
+          <div class="adc-slider-slide">
+            <a href="#" style="text-decoration:none;display:block">
+              <div class="adc-slide-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camille_Pissarro_-_Boulevard_Montmartre%2C_Mardi_Gras.jpg/800px-Camille_Pissarro_-_Boulevard_Montmartre%2C_Mardi_Gras.jpg" class="mouseover_effect_images" style="max-width:100%;max-height:176px;object-fit:contain" alt="Boulevard Montmartre"/>
+                <span style="position:absolute;top:8px;left:8px;background:#fff;border:1px solid var(--divider);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px">Impressionism</span>
+                <span class="rank-badge">3</span>
+              </div>
+              <div class="adc-slider-artist">Camille Pissarro</div>
+              <div class="adc-slider-caption">Boulevard Montmartre, 1897</div>
+            </a>
+          </div>
+          <div class="adc-slider-slide">
+            <a href="#" style="text-decoration:none;display:block">
+              <div class="adc-slide-img">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Goya_Saturno_devorando_a_su_hijo.jpg/400px-Goya_Saturno_devorando_a_su_hijo.jpg" class="mouseover_effect_images" style="max-width:100%;max-height:176px;object-fit:contain" alt="Saturn Devouring"/>
+                <span style="position:absolute;top:8px;left:8px;background:#fff;border:1px solid var(--divider);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:3px 7px">Romanticism</span>
+                <span class="rank-badge">4</span>
+              </div>
+              <div class="adc-slider-artist">Francisco Goya</div>
+              <div class="adc-slider-caption">Saturn Devouring, 1819</div>
+            </a>
+          </div>
+        </div>
+        <div class="slider-dots d-flex mt-2">
+          <div class="slider-dot active"></div>
+          <div class="slider-dot"></div>
+          <div class="slider-dot"></div>
+          <div class="slider-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="adc-footer">
+  <div style="max-width:1440px;margin:0 auto;padding:0 40px">
+    <div class="row g-4 pb-4" style="border-bottom:1px solid #333">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="footer-col-heading">The Catalogs</div>
+        <ul class="footer-col-links">
+          <li><a href="#" class="mouseover_effect_texts">High Renaissance</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Dutch Golden Age</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Baroque Masterworks</a></li>
+          <li><a href="#" class="mouseover_effect_texts">French Impressionism</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="footer-col-heading">Technical Standards</div>
+        <ul class="footer-col-links">
+          <li><a href="#" class="mouseover_effect_texts">Reproduction Fidelity</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Material Standards</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Dimensional Accuracy</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Conservation Specs</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="footer-col-heading">Corporate</div>
+        <ul class="footer-col-links">
+          <li><a href="#" class="mouseover_effect_texts">Atelier Database</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Acquisition Process</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Institutional Licensing</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Press &amp; Media</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="footer-col-heading">Care</div>
+        <ul class="footer-col-links">
+          <li><a href="#" class="mouseover_effect_texts">Handling Guidelines</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Frame Consultation</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Conservation Advice</a></li>
+          <li><a href="#" class="mouseover_effect_texts">Returns Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center pt-4 flex-wrap gap-3">
+      <span class="footer-legal">Structural UI Revision</span>
+      <span class="footer-legal">© 2026 Artisan Canvas</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
